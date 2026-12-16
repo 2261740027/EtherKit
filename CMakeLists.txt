@@ -52,5 +52,13 @@ include(${CMAKE_CURRENT_LIST_DIR}/Config.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/GeneratedCfg.cmake)
 
 # If required user can amend RASC generated flags here, e.g. list(REMOVE_ITEM RASC_CMAKE_C_FLAGS "-Wall")
+file(GLOB_RECURSE EXCLUDED_SOURCE_FILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/bootloader/*.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/bootloader/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/bootloader/*.S"
+)
 
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/GeneratedSrc.cmake)
+
+add_subdirectory(src/bootloader)
+target_link_libraries(${PROJECT_NAME}.elf PRIVATE mcuboot_bootutil)

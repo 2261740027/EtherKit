@@ -1,0 +1,3 @@
+[submodule "src/bootloader/mcuboot"]
+	path = src/bootloader/mcuboot
+	url = https://github.com/mcu-tools/mcuboot.git
