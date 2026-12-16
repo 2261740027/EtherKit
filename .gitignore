@@ -1,0 +1,52 @@
+# Build directories
+/build/
+/out/
+/Debug/
+/Release/
+/RelWithDebInfo/
+/MinSizeRel/
+
+# CMake / Ninja generated files
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+build.ninja
+.ninja_deps
+.ninja_log
+compile_commands.json
+
+# Compiler & firmware artifacts
+*.o
+*.obj
+*.d
+*.a
+*.lib
+*.elf
+*.axf
+*.bin
+*.hex
+*.srec
+*.mot
+*.map
+*.lst
+*.sbd
+
+# Renesas RASC / J-Link logs & temp files
+rasc_cmd_log.txt
+JLinkLog.txt
+*.log
+
+# Language server & IDE caches
+.cache/
+.ccls-cache/
+.idea/
+.theia/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,16 @@
+{
+  "configurations": [
+    {
+      "name": "Renesas GDB Debugging",
+      "type": "renesas-hardware",
+      "request": "launch",
+      "target": {
+        "deviceFamily": "RZ",
+        "device": "R9A07G084M08",
+        "debuggerType": "SEGGERJLINKARM"
+      },
+      "images": []
+    }
+  ],
+  "version": "0.2.0"
+}

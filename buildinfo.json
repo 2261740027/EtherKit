@@ -1,0 +1,38 @@
+{
+  "definedMacros": [
+    "_RENESAS_RZ_",
+    "_RZ_CORE=CR52_0",
+    "_RZ_ORDINAL=1"
+  ],
+  "sourcePaths": [
+    "rz_gen",
+    "src",
+    "rz"
+  ],
+  "companionSourcePaths": [
+    "rz/arm"
+  ],
+  "excludedFilePaths": [],
+  "includePaths": [
+    "rz_cfg/fsp_cfg/bsp",
+    "rz_gen",
+    "rz_cfg/fsp_cfg",
+    "rz/fsp/inc",
+    "src",
+    "rz/fsp/inc/api",
+    "rz/fsp/inc/instances",
+    "rz/arm/CMSIS_6/CMSIS/Core/Include"
+  ],
+  "libraryPaths": [],
+  "libraryNames": [],
+  "objectFiles": [],
+  "linkerScript": "script/fsp_xspi0_boot.ld",
+  "targetDeviceName": "R9A07G084M08GBG",
+  "entrySymbol": "Reset_Handler",
+  "isPreBuildContentGenEnabled": true,
+  "isPostBuildContentGenEnabled": true,
+  "isTargetDeviceSupportsTrustZone": false,
+  "buildOptionsMap": {},
+  "targetDeviceCommand": "R9A07G084M08",
+  "targetCoreName": "CR52_0"
+}
