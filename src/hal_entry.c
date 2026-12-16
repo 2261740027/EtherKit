@@ -1,4 +1,5 @@
 #include "hal_data.h"
+#include "mcuboot_serial_port.h"
 
 FSP_CPP_HEADER
 void R_BSP_WarmStart(bsp_warm_start_event_t event) BSP_PLACE_IN_SECTION(".warm_start");
@@ -7,7 +8,7 @@ FSP_CPP_FOOTER
 
 void user_uart0_callback(uart_callback_args_t * p_args)
 {
-    FSP_PARAMETER_NOT_USED(p_args);
+    mcuboot_uart0_callback_handler(p_args);
 }
 
 /*******************************************************************************************************************//**

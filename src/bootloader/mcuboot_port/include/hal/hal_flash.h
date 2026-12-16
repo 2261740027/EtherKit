@@ -1,0 +1,3 @@
+#ifndef MCUBOOT_PORT_HAL_FLASH_H_
+#define MCUBOOT_PORT_HAL_FLASH_H_
+#endif

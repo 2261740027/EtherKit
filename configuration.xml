@@ -865,7 +865,7 @@
     </config>
     <config id="config.driver.rzn.sci_uart">
       <property id="config.driver.rzn.sci_uart.param_checking_enable" value="config.driver.rzn.sci_uart.param_checking_enable.bsp"/>
-      <property id="config.driver.rzn.sci_uart.fifo_support" value="config.driver.rzn.sci_uart.fifo_support.disabled"/>
+      <property id="config.driver.rzn.sci_uart.fifo_support" value="config.driver.rzn.sci_uart.fifo_support.enabled"/>
       <property id="config.driver.rzn.sci_uart.dmac_support" value="config.driver.rzn.sci_uart.dmac_support.disabled"/>
       <property id="config.driver.rzn.sci_uart.flow_control" value="config.driver.rzn.sci_uart.flow_control.disabled"/>
       <property id="config.driver.rzn.sci_uart.multiplex_interrupt" value="config.driver.rzn.sci_uart.multiplex_interrupt.disabled"/>

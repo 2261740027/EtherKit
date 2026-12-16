@@ -6,7 +6,7 @@
             #endif
 
             #define SCI_UART_CFG_PARAM_CHECKING_ENABLE (BSP_CFG_PARAM_CHECKING_ENABLE)
-            #define SCI_UART_CFG_FIFO_SUPPORT (0)
+            #define SCI_UART_CFG_FIFO_SUPPORT (1)
             #define SCI_UART_CFG_DMAC_SUPPORTED (0)
             #define SCI_UART_CFG_FLOW_CONTROL_SUPPORT (0)
             #define SCI_UART_CFG_MULTIPLEX_INTERRUPT_SUPPORTED (0) // DEPRECATED

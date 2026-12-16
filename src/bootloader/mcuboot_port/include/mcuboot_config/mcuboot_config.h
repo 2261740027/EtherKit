@@ -3,6 +3,7 @@
 
 /* Single image configuration (Primary + Secondary slots) */
 #define MCUBOOT_IMAGE_NUMBER                    1
+#define MCUBOOT_FIH_PROFILE_OFF                 1
 
 /* Validate primary slot on boot using SHA-256 (TinyCrypt) */
 #define MCUBOOT_VALIDATE_PRIMARY_SLOT           1
@@ -21,7 +22,14 @@
 #define MCUBOOT_MAX_IMG_SECTORS                 384
 #define MCUBOOT_USE_FLASH_AREA_GET_SECTORS      1
 
-/* Disable watchdog / logging hooks for initial minimal compilation */
+/* MCUmgr / SMP serial recovery over UART0 */
+#define MCUBOOT_SERIAL_MAX_RECEIVE_SIZE         1024
+#define MCUBOOT_SERIAL_IMG_GRP_HASH             1
+#define MCUBOOT_SERIAL_IMG_GRP_IMAGE_STATE      1
+#define MCUBOOT_PERUSER_MGMT_GROUP_ENABLED      0
+
+/* Watchdog / CPU idle hooks */
 #define MCUBOOT_WATCHDOG_FEED()                 do { } while (0)
+#define MCUBOOT_CPU_IDLE()                      do { __asm volatile ("wfi"); } while (0)
 
 #endif /* MCUBOOT_CONFIG_H_ */
