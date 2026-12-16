@@ -22,7 +22,7 @@
       <property id="config.board.ldr_addr_nml" value="0x60000050"/>
       <property id="config.board.ldr_size_nml" value="0x00006000"/>
       <property id="config.board.dest_addr_nml" value="0x00102000"/>
-      <property id="config.board.cssctl_v" value="0x0000003F"/>
+      <property id="config.board.cssctl_v" value="0x00000007"/>
       <property id="config.board.liocfgcs0_v" value="0x00070000"/>
       <property id="config.board.access_speed" value="0x00000006"/>
       <property id="config.board.check_sum" value="Auto Calculate."/>
@@ -704,6 +704,14 @@
       <description>I/O Port</description>
       <originalPack>Renesas.RZN.4.3.0.pack</originalPack>
     </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="rzn" subgroup="r_xspi_qspi" variant="" vendor="Renesas" version="4.3.0">
+      <description>Quad Serial Peripheral Interface Flash on Expanded Serial Peripheral Interface</description>
+      <originalPack>Renesas.RZN.4.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="rzn" subgroup="r_sci_uart" variant="" vendor="Renesas" version="4.3.0">
+      <description>SCI UART</description>
+      <originalPack>Renesas.RZN.4.3.0.pack</originalPack>
+    </component>
     <component apiversion="" class="CMSIS" condition="" group="CMSIS6" subgroup="CoreM" variant="" vendor="Arm" version="4.3.0">
       <description>Arm CMSIS Version 6 - Core</description>
       <originalPack>Arm.CMSIS6.4.3.0.pack</originalPack>
@@ -788,18 +796,110 @@
       <property id="module.driver.rzn.ioport.edge_detect_single_output_port3" value="Rising edge"/>
     </module>
     <module id="module.bsp.rzn.memory_config.0"/>
+    <module id="module.driver.rzn.qspi_on_xspi_qspi.0">
+      <property id="module.driver.rzn.xspi_qspi.name" value="g_qspi0"/>
+      <property id="module.driver.rzn.xspi_qspi.unit" value="0"/>
+      <property id="module.driver.rzn.xspi_qspi.chip_select" value="module.driver.rzn.xspi_qspi.chip_select.cs0"/>
+      <property id="module.driver.rzn.xspi_qspi.flash_size" value="module.driver.rzn.xspi.memory_size.memory_size_8mb"/>
+      <property id="module.driver.rzn.xspi_qspi.page_size" value="256"/>
+      <property id="module.driver.rzn.xspi_qspi.spi_protocol" value="module.driver.rzn.xspi_qspi.spi_protocol.protocol_1s_1s_1s"/>
+      <property id="module.driver.rzn.xspi_qspi.address_bytes" value="module.driver.rzn.xspi_qspi.address_bytes.address_bytes_3"/>
+      <property id="module.driver.rzn.xspi_qspi.address_msb_mask" value="0x00"/>
+      <property id="module.driver.rzn.xspi_qspi.dummy_clocks" value="module.driver.rzn.xspi_qspi.dummy_clocks.dummy_clocks_0"/>
+      <property id="module.driver.rzn.xspi_qspi.wrap_transaction" value="module.driver.rzn.xspi.wrap_transaction.separate"/>
+      <property id="module.driver.rzn.xspi_qspi.page_program_command" value="0x02"/>
+      <property id="module.driver.rzn.xspi_qspi.read_command" value="0x03"/>
+      <property id="module.driver.rzn.xspi_qspi.write_enable_command" value="0x06"/>
+      <property id="module.driver.rzn.xspi_qspi.status_command" value="0x05"/>
+      <property id="module.driver.rzn.xspi_qspi.write_status_bit" value="0"/>
+      <property id="module.driver.rzn.xspi_qspi.write_enable_bit" value="1"/>
+      <property id="module.driver.rzn.xspi_qspi.sector_erase_command" value="0x20"/>
+      <property id="module.driver.rzn.xspi_qspi.sector_erase_size" value="4096"/>
+      <property id="module.driver.rzn.xspi_qspi.block_erase_command" value="0xD8"/>
+      <property id="module.driver.rzn.xspi_qspi.block_erase_size" value="65536"/>
+      <property id="module.driver.rzn.xspi_qspi.block_erase_32kb_command" value="0x52"/>
+      <property id="module.driver.rzn.xspi_qspi.block_erase_32kb_size" value="32768"/>
+      <property id="module.driver.rzn.xspi_qspi.chip_erase_command" value="0xC7"/>
+      <property id="module.driver.rzn.xspi_qspi.xip_enter_command" value="0xA0"/>
+      <property id="module.driver.rzn.xspi_qspi.xip_exit_command" value="0xFF"/>
+      <property id="module.driver.rzn.xspi_qspi.command_to_command_interval_clocks" value="module.driver.rzn.xspi_qspi.command_to_command_interval_clocks.7_cycles"/>
+      <property id="module.driver.rzn.xspi_qspi.cs_pulldown_lead" value="module.driver.rzn.xspi_qspi.cs_pulldown_lead.no_extension"/>
+      <property id="module.driver.rzn.xspi_qspi.cs_pullup_lag" value="module.driver.rzn.xspi_qspi.cs_pullup_lag.no_extension"/>
+    </module>
+    <module id="module.driver.rzn.uart_on_sci_uart.0">
+      <property id="module.driver.rzn.uart.name" value="g_uart0"/>
+      <property id="module.driver.rzn.uart.unit" value="module.driver.rzn.uart.unit.sci"/>
+      <property id="module.driver.rzn.uart.channel" value="0"/>
+      <property id="module.driver.rzn.uart.data_bits" value="module.driver.rzn.uart.data_bits.data_bits_8"/>
+      <property id="module.driver.rzn.uart.parity" value="module.driver.rzn.uart.parity.parity_off"/>
+      <property id="module.driver.rzn.uart.stop_bits" value="module.driver.rzn.uart.stop_bits.stop_bits_1"/>
+      <property id="module.driver.rzn.uart.baud" value="115200"/>
+      <property id="module.driver.rzn.uart.baudrate_modulation" value="module.driver.rzn.uart.baudrate_modulation.disabled"/>
+      <property id="module.driver.rzn.uart.baudrate_max_err" value="5"/>
+      <property id="module.driver.rzn.uart.clock_source" value="module.driver.rzn.uart.clock_source.scinasyncclk"/>
+      <property id="module.driver.rzn.uart.flow_control" value="module.driver.rzn.uart.flow_control.rts"/>
+      <property id="module.driver.rzn.uart.pin_control_pin" value="enum_mcu.port.external.pin.disabled"/>
+      <property id="module.driver.rzn.uart.clk_src" value="module.driver.rzn.uart.clk_src.int_clk"/>
+      <property id="module.driver.rzn.uart.rx_edge_start" value="module.driver.rzn.uart.rx_edge_start.falling_edge"/>
+      <property id="module.driver.rzn.uart.noisecancel_en" value="module.driver.rzn.uart.noisecancel_en.disabled"/>
+      <property id="module.driver.rzn.uart.rx_fifo_trigger" value="module.driver.rzn.uart.rx_fifo_trigger.max"/>
+      <property id="module.driver.rzn.uart.rs485.de_enable" value="module.driver.rzn.uart.rs485.de_enable.disabled"/>
+      <property id="module.driver.rzn.uart.rs485.de_polarity" value="module.driver.rzn.uart.rs485.de_polarity.high"/>
+      <property id="module.driver.rzn.uart.rs485.de_assertion_time" value="1"/>
+      <property id="module.driver.rzn.uart.rs485.de_negation_time" value="1"/>
+      <property id="module.driver.rzn.uart.tei_synchronization_delay_cycles" value="0"/>
+      <property id="module.driver.rzn.uart.callback" value="user_uart0_callback"/>
+      <property id="module.driver.rzn.uart.rxi_ipl" value="board.icu.common.irq.priority12"/>
+      <property id="module.driver.rzn.uart.txi_ipl" value="board.icu.common.irq.priority12"/>
+      <property id="module.driver.rzn.uart.tei_ipl" value="board.icu.common.irq.priority12"/>
+      <property id="module.driver.rzn.uart.eri_ipl" value="board.icu.common.irq.priority12"/>
+    </module>
     <context id="_hal.0">
       <stack module="module.driver.rzn.ioport_on_ioport.0"/>
       <stack module="module.bsp.rzn.memory_config.0"/>
+      <stack module="module.driver.rzn.qspi_on_xspi_qspi.0"/>
+      <stack module="module.driver.rzn.uart_on_sci_uart.0"/>
     </context>
     <config id="config.driver.rzn.ioport">
       <property id="config.driver.rzn.ioport.checking" value="config.driver.rzn.ioport.checking.system"/>
+    </config>
+    <config id="config.driver.rzn.sci_uart">
+      <property id="config.driver.rzn.sci_uart.param_checking_enable" value="config.driver.rzn.sci_uart.param_checking_enable.bsp"/>
+      <property id="config.driver.rzn.sci_uart.fifo_support" value="config.driver.rzn.sci_uart.fifo_support.disabled"/>
+      <property id="config.driver.rzn.sci_uart.dmac_support" value="config.driver.rzn.sci_uart.dmac_support.disabled"/>
+      <property id="config.driver.rzn.sci_uart.flow_control" value="config.driver.rzn.sci_uart.flow_control.disabled"/>
+      <property id="config.driver.rzn.sci_uart.multiplex_interrupt" value="config.driver.rzn.sci_uart.multiplex_interrupt.disabled"/>
+    </config>
+    <config id="config.driver.rzn.xspi_qspi">
+      <property id="config.driver.rzn.xspi_qspi.param_checking_enable" value="config.driver.rzn.xspi_qspi.param_checking_enable.bsp"/>
+      <property id="config.driver.rzn.xspi_qspi.unit0_prefetch_function" value="config.driver.rzn.xspi_qspi.unit0_prefetch_function.disabled"/>
+      <property id="config.driver.rzn.xspi_qspi.unit1_prefetch_function" value="config.driver.rzn.xspi_qspi.unit1_prefetch_function.disabled"/>
+      <property id="config.driver.rzn.xspi_qspi.unit0_io_voltage" value="config.driver.rzn.xspi.iovoltage.not_supported"/>
+      <property id="config.driver.rzn.xspi_qspi.unit1_io_voltage" value="config.driver.rzn.xspi.iovoltage.not_supported"/>
+      <property id="config.driver.rzn.xspi_qspi.dmac_support" value="config.driver.rzn.xspi_qspi.dmac_support.disabled"/>
+      <property id="config.driver.rzn.xspi_qspi.unit0.cs0.start_address" value="0x40000000"/>
+      <property id="config.driver.rzn.xspi_qspi.unit0.cs0.end_address" value="0x400FFFFF"/>
+      <property id="config.driver.rzn.xspi_qspi.unit0.cs1.start_address" value="0x48000000"/>
+      <property id="config.driver.rzn.xspi_qspi.unit0.cs1.end_address" value="0x480FFFFF"/>
+      <property id="config.driver.rzn.xspi_qspi.unit1.cs0.start_address" value="0x50000000"/>
+      <property id="config.driver.rzn.xspi_qspi.unit1.cs0.end_address" value="0x500FFFFF"/>
+      <property id="config.driver.rzn.xspi_qspi.unit1.cs1.start_address" value="0x58000000"/>
+      <property id="config.driver.rzn.xspi_qspi.unit1.cs1.end_address" value="0x580FFFFF"/>
+      <property id="config.driver.rzn.xspi_qspi.address_space_configuration_support" value="config.driver.rzn.xspi.address_space_configuration_support.unsupported"/>
     </config>
     <config id="config.bsp.rzn.memory_config">
       <property id="config.bsp.rzn.memory_config.mpu_type" value="config.bsp.memory_config.mpu_type.mpu"/>
     </config>
   </raModuleConfiguration>
   <raPinConfiguration>
+    <symbolicName propertyId="p14_6.symbolic_name" value="XSPI0_CKP"/>
+    <symbolicName propertyId="p14_7.symbolic_name" value="XSPI0_IO0"/>
+    <symbolicName propertyId="p15_0.symbolic_name" value="XSPI0_IO1"/>
+    <symbolicName propertyId="p15_1.symbolic_name" value="XSPI0_IO2"/>
+    <symbolicName propertyId="p15_2.symbolic_name" value="XSPI0_IO3"/>
+    <symbolicName propertyId="p15_7.symbolic_name" value="XSPI0_CS0"/>
+    <symbolicName propertyId="p16_5.symbolic_name" value="UART0_TXD"/>
+    <symbolicName propertyId="p16_6.symbolic_name" value="UART0_RXD"/>
     <pincfg active="true" name="R9A07G084M08GBG.pincfg" selected="true" symbol="g_bsp_pin_cfg">
       <configSetting altId="jtag_fslash_swd.mode.jtag.free" configurationId="jtag_fslash_swd.mode"/>
       <configSetting altId="jtag_fslash_swd.tck_swclk.p02_7" configurationId="jtag_fslash_swd.tck_swclk"/>
@@ -818,6 +918,48 @@
       <configSetting altId="p02_6.sr.sr.fast" configurationId="p02_6.sr"/>
       <configSetting altId="p02_7.jtag_fslash_swd.tck_swclk" configurationId="p02_7"/>
       <configSetting altId="p02_7.gpio_mode.gpio_mode_peripheral" configurationId="p02_7.gpio_mode"/>
+      <configSetting altId="p14_6.xspi0.xspi0_ckp" configurationId="p14_6"/>
+      <configSetting altId="p14_6.gpio_speed.gpio_speed_high" configurationId="p14_6.gpio_drivecapacity"/>
+      <configSetting altId="p14_6.gpio_mode.gpio_mode_peripheral" configurationId="p14_6.gpio_mode"/>
+      <configSetting altId="p14_6.sr.sr.fast" configurationId="p14_6.sr"/>
+      <configSetting altId="p14_7.xspi0.xspi0_io0" configurationId="p14_7"/>
+      <configSetting altId="p14_7.gpio_speed.gpio_speed_high" configurationId="p14_7.gpio_drivecapacity"/>
+      <configSetting altId="p14_7.gpio_mode.gpio_mode_peripheral" configurationId="p14_7.gpio_mode"/>
+      <configSetting altId="p14_7.sr.sr.fast" configurationId="p14_7.sr"/>
+      <configSetting altId="p15_0.xspi0.xspi0_io1" configurationId="p15_0"/>
+      <configSetting altId="p15_0.gpio_speed.gpio_speed_high" configurationId="p15_0.gpio_drivecapacity"/>
+      <configSetting altId="p15_0.gpio_mode.gpio_mode_peripheral" configurationId="p15_0.gpio_mode"/>
+      <configSetting altId="p15_0.sr.sr.fast" configurationId="p15_0.sr"/>
+      <configSetting altId="p15_1.xspi0.xspi0_io2" configurationId="p15_1"/>
+      <configSetting altId="p15_1.gpio_speed.gpio_speed_high" configurationId="p15_1.gpio_drivecapacity"/>
+      <configSetting altId="p15_1.gpio_mode.gpio_mode_peripheral" configurationId="p15_1.gpio_mode"/>
+      <configSetting altId="p15_1.sr.sr.fast" configurationId="p15_1.sr"/>
+      <configSetting altId="p15_2.xspi0.xspi0_io3" configurationId="p15_2"/>
+      <configSetting altId="p15_2.gpio_speed.gpio_speed_high" configurationId="p15_2.gpio_drivecapacity"/>
+      <configSetting altId="p15_2.gpio_mode.gpio_mode_peripheral" configurationId="p15_2.gpio_mode"/>
+      <configSetting altId="p15_2.sr.sr.fast" configurationId="p15_2.sr"/>
+      <configSetting altId="p15_7.xspi0.xspi0_cs0_hash" configurationId="p15_7"/>
+      <configSetting altId="p15_7.gpio_speed.gpio_speed_high" configurationId="p15_7.gpio_drivecapacity"/>
+      <configSetting altId="p15_7.gpio_mode.gpio_mode_peripheral" configurationId="p15_7.gpio_mode"/>
+      <configSetting altId="p15_7.sr.sr.fast" configurationId="p15_7.sr"/>
+      <configSetting altId="p16_5.sci0.txd_mosi0" configurationId="p16_5"/>
+      <configSetting altId="p16_5.gpio_speed.gpio_speed_high" configurationId="p16_5.gpio_drivecapacity"/>
+      <configSetting altId="p16_5.gpio_mode.gpio_mode_peripheral" configurationId="p16_5.gpio_mode"/>
+      <configSetting altId="p16_5.sr.sr.fast" configurationId="p16_5.sr"/>
+      <configSetting altId="p16_6.sci0.rxd_miso0" configurationId="p16_6"/>
+      <configSetting altId="p16_6.gpio_speed.gpio_speed_high" configurationId="p16_6.gpio_drivecapacity"/>
+      <configSetting altId="p16_6.gpio_mode.gpio_mode_peripheral" configurationId="p16_6.gpio_mode"/>
+      <configSetting altId="p16_6.sr.sr.fast" configurationId="p16_6.sr"/>
+      <configSetting altId="sci0.mode.asynchronousmode.free" configurationId="sci0.mode"/>
+      <configSetting altId="sci0.rxd_miso0.p16_6" configurationId="sci0.rxd_miso0"/>
+      <configSetting altId="sci0.txd_mosi0.p16_5" configurationId="sci0.txd_mosi0"/>
+      <configSetting altId="xspi0.mode.quad_40_1.8v_41.free" configurationId="xspi0.mode"/>
+      <configSetting altId="xspi0.xspi0_ckp.p14_6" configurationId="xspi0.xspi0_ckp"/>
+      <configSetting altId="xspi0.xspi0_cs0_hash.p15_7" configurationId="xspi0.xspi0_cs0_hash"/>
+      <configSetting altId="xspi0.xspi0_io0.p14_7" configurationId="xspi0.xspi0_io0"/>
+      <configSetting altId="xspi0.xspi0_io1.p15_0" configurationId="xspi0.xspi0_io1"/>
+      <configSetting altId="xspi0.xspi0_io2.p15_1" configurationId="xspi0.xspi0_io2"/>
+      <configSetting altId="xspi0.xspi0_io3.p15_2" configurationId="xspi0.xspi0_io3"/>
     </pincfg>
   </raPinConfiguration>
 </raConfiguration>

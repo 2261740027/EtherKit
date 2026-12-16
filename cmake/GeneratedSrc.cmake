@@ -129,6 +129,7 @@ target_include_directories(${PROJECT_NAME}.elf
     ${CMAKE_CURRENT_SOURCE_DIR}/rz_cfg/fsp_cfg/bsp
     ${CMAKE_CURRENT_SOURCE_DIR}/rz_gen
     ${CMAKE_CURRENT_SOURCE_DIR}/rz_cfg/fsp_cfg
+    ${CMAKE_CURRENT_SOURCE_DIR}/rz_cfg/driver
     ${CMAKE_CURRENT_SOURCE_DIR}/rz/fsp/inc
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/rz/fsp/inc/api

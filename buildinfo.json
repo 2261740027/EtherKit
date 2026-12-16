@@ -17,6 +17,7 @@
     "rz_cfg/fsp_cfg/bsp",
     "rz_gen",
     "rz_cfg/fsp_cfg",
+    "rz_cfg/driver",
     "rz/fsp/inc",
     "src",
     "rz/fsp/inc/api",
