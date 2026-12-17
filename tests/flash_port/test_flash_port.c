@@ -1,4 +1,5 @@
 #include "hal_data.h"
+#include "drv_flash.h"
 #include "mcuboot_flash_port.h"
 #include "flash_map_backend/flash_map_backend.h"
 #include "sysflash/sysflash.h"
@@ -139,6 +140,28 @@ static void test_init_and_failures(void)
     assert(opened && close_calls == 0U);
 }
 
+static void test_driver_contract(void)
+{
+    reset();
+    uint8_t byte = 0U;
+    /* Direct chip offsets must remain protected without an MCUboot descriptor. */
+    assert(drv_flash_write(0x7FFFFU, &byte, 1U) == DRV_ERR_PROTECTED);
+    assert(drv_flash_erase(0U, 4096U) == DRV_ERR_PROTECTED);
+    assert(drv_flash_read(0x7FFFFFU, &byte, 2U) == DRV_ERR_PARAM);
+    assert(drv_flash_write(UINT32_MAX, &byte, 1U) == DRV_ERR_PARAM);
+    assert(drv_flash_erase(0x80001U, 4096U) == DRV_ERR_PARAM);
+    assert(open_calls == 0U && write_calls == 0U && erase_calls == 0U);
+
+    stuck_busy = true;
+    assert(drv_flash_init() == DRV_ERR_TIMEOUT);
+    stuck_busy = false;
+    assert(drv_flash_read(0U, &byte, 1U) == DRV_OK && byte == 0xFFU);
+    status_error = true;
+    assert(drv_flash_read(0U, &byte, 1U) == DRV_ERR_IO);
+    status_error = false;
+    assert(drv_flash_deinit() == DRV_OK);
+}
+
 static void test_write_read_boundaries(void)
 {
     static const uint32_t offsets[] = {0U, 1U, 2U, 3U, 63U, 64U, 255U, 256U, 4095U};
@@ -237,6 +260,7 @@ static void test_erase_and_partitions(void)
 int main(void)
 {
     test_init_and_failures();
+    test_driver_contract();
     test_write_read_boundaries();
     test_erase_and_partitions();
     reset();

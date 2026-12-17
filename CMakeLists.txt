@@ -37,8 +37,6 @@ else()
 	message(NOTICE "CMAKE_RUNTIME_OUTPUT_DIRECTORY is defined as ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 endif()
 
-cmake_minimum_required(VERSION 3.16.4...4.4.3)
-
 # Project configuration
 project(EtherKit
 	VERSION 1.0.0
@@ -51,14 +49,21 @@ include(${CMAKE_CURRENT_LIST_DIR}/Config.cmake)
 
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/GeneratedCfg.cmake)
 
-# If required user can amend RASC generated flags here, e.g. list(REMOVE_ITEM RASC_CMAKE_C_FLAGS "-Wall")
-file(GLOB_RECURSE EXCLUDED_SOURCE_FILES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/bootloader/*.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/bootloader/*.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/bootloader/*.S"
-)
-
+# RASC scans src recursively. Only the module manifests below own those files.
+file(GLOB_RECURSE ETHERKIT_PROJECT_FILES LIST_DIRECTORIES false
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*")
+list(APPEND EXCLUDED_SOURCE_FILES ${ETHERKIT_PROJECT_FILES})
 include(${CMAKE_CURRENT_LIST_DIR}/cmake/GeneratedSrc.cmake)
 
-add_subdirectory(src/bootloader)
-target_link_libraries(${PROJECT_NAME}.elf PRIVATE mcuboot_bootutil)
+add_library(etherkit_flags INTERFACE)
+target_compile_options(etherkit_flags INTERFACE ${RASC_CMAKE_C_FLAGS})
+target_compile_definitions(etherkit_flags INTERFACE ${RASC_CMAKE_DEFINITIONS})
+
+# Keep the generated target's BSP include paths private to hardware drivers.
+add_library(etherkit_fsp INTERFACE)
+get_target_property(fsp_includes ${PROJECT_NAME}.elf INCLUDE_DIRECTORIES)
+target_include_directories(etherkit_fsp INTERFACE ${fsp_includes})
+
+add_subdirectory(src)
+set_property(TARGET ${PROJECT_NAME}.elf APPEND PROPERTY LINK_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/script/fsp_xspi0_boot.ld")

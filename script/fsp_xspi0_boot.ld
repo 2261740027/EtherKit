@@ -545,6 +545,12 @@ SECTIONS
         *(.data)
 
         *(.rodata*)
+        /* Exported letter-shell commands must survive --gc-sections and be
+         * copied to RAM with .data by the FSP loader. */
+        . = ALIGN(4);
+        _shell_command_start = .;
+        KEEP(*(shellCommand))
+        _shell_command_end = .;
         KEEP(*(.version))
         _erodata = .;
 

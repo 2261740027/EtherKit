@@ -1,0 +1,10 @@
+add_subdirectory(config)
+add_subdirectory(components)
+add_subdirectory(drivers)
+add_subdirectory("${PROJECT_SOURCE_DIR}/third_party" "${PROJECT_BINARY_DIR}/third_party")
+add_subdirectory(ports)
+add_subdirectory(commands)
+add_subdirectory(app)
+
+target_sources(${PROJECT_NAME}.elf PRIVATE hal_entry.c)
+target_link_libraries(${PROJECT_NAME}.elf PRIVATE app commands mcuboot)
