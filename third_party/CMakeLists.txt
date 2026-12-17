@@ -57,6 +57,7 @@ target_include_directories(mcuboot_bootutil PRIVATE
     "${MCUBOOT_TINYCRYPT_DIR}/include")
 
 add_subdirectory(letter-shell)
+add_subdirectory(flashdb)
 
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
     target_compile_options(mcuboot_bootutil PRIVATE -w)

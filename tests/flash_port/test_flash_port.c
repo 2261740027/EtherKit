@@ -185,6 +185,12 @@ static void test_write_read_boundaries(void)
 
     reset();
     const struct flash_area * area = area_open(FLASH_AREA_APP_STORAGE);
+    assert(area->fa_off + area->fa_size == 0x7F8000U);
+    assert(flash_area_erase(area, area->fa_size, 4096U) == -1);
+    struct flash_area old_storage = *area;
+    old_storage.fa_size += 32768U;
+    assert(flash_area_write(&old_storage, area->fa_size, input, 1U) == -1);
+    assert(flash_area_erase(&old_storage, area->fa_size, 4096U) == -1);
     assert(flash_area_write(area, area->fa_size - 1U, input, 1U) == 0);
     assert(flash_area_read(area, area->fa_size - 1U, output, 1U) == 0 && output[0] == input[0]);
     assert(flash_area_write(area, area->fa_size, input, 0U) == 0);

@@ -45,9 +45,9 @@ static bool flash_range_valid(const struct flash_area * fa, uint32_t off, uint32
         return false;
     }
 
-    /* Subtraction keeps malformed descriptors and lengths from wrapping. */
-    if ((fa->fa_off > FLASH_TOTAL_SIZE) ||
-        (fa->fa_size > (FLASH_TOTAL_SIZE - fa->fa_off)))
+    /* Even a malformed area descriptor must not reach Boot KVDB. */
+    if ((fa->fa_off > FLASH_BOOT_KVDB_OFFSET) ||
+        (fa->fa_size > (FLASH_BOOT_KVDB_OFFSET - fa->fa_off)))
     {
         return false;
     }
