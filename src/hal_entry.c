@@ -1,4 +1,5 @@
 #include "hal_data.h"
+#include "mcuboot_flash_port.h"
 #include "mcuboot_serial_port.h"
 
 FSP_CPP_HEADER
@@ -23,6 +24,12 @@ void hal_entry(void)
     /* Initialize UART0 (SCI0): 115200 bps, 8N1 */
     fsp_err_t err = R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
     if (FSP_SUCCESS != err)
+    {
+        __BKPT(0);
+    }
+
+    /* Initialize external QSPI NOR Flash (xSPI0 CS0: GD25LQ64E) */
+    if (0 != mcuboot_flash_init())
     {
         __BKPT(0);
     }
