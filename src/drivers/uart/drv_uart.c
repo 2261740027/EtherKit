@@ -35,6 +35,20 @@ drv_status_t drv_uart_init(void)
     return DRV_OK;
 }
 
+drv_status_t drv_uart_deinit(void)
+{
+    if (!g_tx_done)
+    {
+        return DRV_ERR_BUSY;
+    }
+    if (g_initialized && (FSP_SUCCESS != R_SCI_UART_Close(&g_uart0_ctrl)))
+    {
+        return DRV_ERR_IO;
+    }
+    g_initialized = false;
+    return DRV_OK;
+}
+
 /* Registered in configuration.xml and declared in the generated hal_data.h. */
 void user_uart0_callback(uart_callback_args_t * args)
 {

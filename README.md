@@ -21,13 +21,22 @@ Renesas RZ/N2L 裸机工程。首次检出或从旧目录结构切换后，在�
 ### 外部 Flash
 
 [分区定义](src/config/flash_layout.h) 使用芯片内字节偏移。8 MiB NOR 的前 512 KiB
-为只读 Bootloader，A、B 槽各 1.5 MiB，剩余 4.5 MiB 为应用存储。
+为只读 Bootloader，A、B 槽各 1.5 MiB，应用存储为 4576 KiB，末尾 32 KiB 为 Boot KVDB。
 `drv_flash_*` 接受芯片偏移，`flash_area_*` 接受分区内偏移。物理驱动检查范围、
 保护区和擦除对齐，完成写擦后读回校验。参见 [主机模拟测试](tests/flash_port/README.md)。
 
+### 串口升级设计
+
+[Bootloader 临时方案](docs/EtherKit_Bootloader_Design.md) 通过 UART0 使用 YMODEM
+接收裸 `app.bin`，直接覆盖 A 区，只从 A 启动。B 区保留，允许同版重刷和降级。
+裸 BIN 首条指令按 Thumb 链接至 `0x10000200`，最大 `0x17FE00` 字节。
+首次启动或接收中断后自动等待发送。已有完整应用时，倒计时 3 秒内按小写 `x`
+进入 Shell，执行 `upgrade` 再发送文件。传输成功后自动复位。
+覆盖期间断电需重新发送，详见[主机测试说明](tests/boot/README.md)。
+
 ### UART0 command shell
 
-已集成 letter-shell 3.1.2。UART0 使用 115200、8N1，上电进入
+已集成 letter-shell 3.1.2。UART0 使用 115200、8N1，维护模式进入
 `etherkit:/$ ` 命令行，支持 `help`、`cmds`、`clear`、`version`、`echo`，
 以及 Tab 补全、历史记录和行编辑。
 移植说明、命令扩展方式及人工验证步骤见 [shell README](src/ports/letter_shell/README.md)。

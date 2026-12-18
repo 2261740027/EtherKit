@@ -24,3 +24,17 @@ void drv_system_breakpoint(void)
 {
     __BKPT(0);
 }
+
+void drv_system_jump(uint32_t address, uint32_t length, uint32_t thumb)
+{
+    __asm volatile ("cpsid if" ::: "memory");
+    /* The bundled FSP range loop may invalidate only the first I-cache line. */
+    R_BSP_CacheCleanRange(address, length);
+    __DSB();
+    __set_ICIALLU(0U);
+    __DSB();
+    __ISB();
+    void (*entry)(void) = (void (*)(void)) (uintptr_t) (address | thumb);
+    entry();
+    drv_system_reset();
+}

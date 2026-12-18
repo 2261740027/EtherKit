@@ -1,4 +1,22 @@
 #include "shell.h"
+#include "boot_upgrade.h"
+
+static int shell_upgrade(int argc, char * argv[])
+{
+    (void) argv;
+    if (argc == 1)
+    {
+        boot_upgrade();
+    }
+    else
+    {
+        shellWriteString(shellGetCurrent(), "Usage: upgrade\r\n");
+    }
+    return 0;
+}
+SHELL_EXPORT_CMD(SHELL_CMD_PERMISSION(0) | SHELL_CMD_TYPE(SHELL_TYPE_CMD_MAIN) |
+                 SHELL_CMD_DISABLE_RETURN,
+                 upgrade, shell_upgrade, receive a raw BIN into A using YMODEM);
 
 static int shell_version(int argc, char * argv[])
 {
